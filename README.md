@@ -80,4 +80,8 @@ Copy the craft, never the content. Stills before renders. No paid AI generation 
 
 MIT. Fonts, music and footage you use with it keep their own licences.
 
-Maintained by Abdurrahman Suleiman Bature ([@ibn_marzuk](https://x.com/ibn_marzuk)).
+Maintained by Abdurrahman Bature Suleiman (Ibnmarzuk / [@ibn_marzuk](https://x.com/ibn_marzuk)).
+
+AI Native Software Developer · AI Lead at Onboard3 · Web3 Builder · based in Ilorin, Nigeria.
+
+More about me: [https://ibn-marzuk.vercel.app](https://ibn-marzuk.vercel.app)
