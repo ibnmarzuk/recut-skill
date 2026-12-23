@@ -4,6 +4,8 @@
 
 Recut is a skill that turns an agent into a video editor. Drop in a video you love, Recut measures how it's edited (cuts, captions, colour, motion, sound) and saves it as a style card. Then the agent edits your own clips in that style, with a storyboard first and a 1080p render at the end.
 
+**All final video renders are always MP4.** Motion overlays, full edits, masters, and deliveries come out as `.mp4`. Stills and intermediate files may be images or other formats, but every finished video is MP4.
+
 ## How it works
 
 ![Workflow](visuals/01-workflow.svg)
@@ -32,12 +34,12 @@ The scripts in `scripts/` are ordinary Python and shell tools. Any agent that ca
    - Read the style card draft and the frames.
    - Write or refine a style card.
    - Prepare the user's clips (transcribe, cut silence, reframe).
-   - Write an `edit.json` that describes the whole edit.
+   - Write an `edit.json` that describes the whole edit (output is always `.mp4`).
    - Build stills first: `python3 scripts/build.py edit.json --stills 6`
-   - After approval, full render: `python3 scripts/build.py edit.json`
+   - After approval, full render: `python3 scripts/build.py edit.json` → `final.mp4`
    - Quality check: `python3 scripts/qa.py final.mp4`
 
-4. For motion design, film any HTML scene:
+4. For motion design, film any HTML scene (always outputs MP4):
    ```bash
    python3 scripts/render_motion.py scene.html out.mp4
    ```
@@ -48,7 +50,7 @@ The scripts in `scripts/` are ordinary Python and shell tools. Any agent that ca
    python3 scripts/sfx.py video.mp4 cues.csv out.mp4
    ```
 
-The agent should always show stills before a full render, keep the style card as the source of truth, and only use licensed or owned assets.
+The agent should always show stills before a full render, keep the style card as the source of truth, and only use licensed or owned assets. Every finished video is an MP4.
 
 ### Claude-specific install
 
@@ -78,6 +80,8 @@ git clone https://github.com/ibnmarzuk/recut-skill.git ~/.claude/skills/recut
 - **Quality gate:** checks loudness, peaks, dead air, black and frozen frames before anything ships
 - **Delivery:** covers and thumbnails from the strongest frame, posting copy
 
+All video outputs are MP4.
+
 ## Install & Requirements
 
 Requirements: `ffmpeg` and Python 3 with `numpy`, `pillow`, `opencv-python`, `faster-whisper` (transcripts) and `playwright` (motion).
@@ -104,11 +108,11 @@ The library lives in `./recut-library` (or `$RECUT_LIBRARY`, or `~/.recut/librar
 | `cut_silence.py` | Removes pauses and remaps the transcript to the new cut |
 | `reframe.py` | Smart vertical reframing that follows the subject |
 | `beats.py` | Tempo, beats, bars, hits and cut points from any song |
-| `render_motion.py` | Films an HTML motion design frame by frame (video, stills, alpha) |
-| `sfx.py` | Places sound effects from a cue sheet and mixes them |
+| `render_motion.py` | Films an HTML motion design frame by frame (always MP4, or stills / alpha) |
+| `sfx.py` | Places sound effects from a cue sheet and mixes them (MP4 out) |
 | `make_lut.py` | Builds the cinematic grade as a .cube LUT |
-| `master.sh` | Two-pass loudness master to -14 LUFS, true peak -1.5 dB |
-| `build.py` | Assembles the whole edit from one `edit.json`: clips, transitions, moves, overlays, grade, captions, music, effects, master |
+| `master.sh` | Two-pass loudness master to -14 LUFS, true peak -1.5 dB (MP4) |
+| `build.py` | Assembles the whole edit from one `edit.json`: clips, transitions, moves, overlays, grade, captions, music, effects, master (always MP4) |
 | `qa.py` | Quality gate: PASS / WARN / FAIL on size, loudness, peaks, dead air, black and frozen frames |
 | `thumbnail.py` | Finds the strongest frame and sets a cover title |
 | `breakdown.py` | Frame-by-frame breakdown at 10 fps: every visual change named, every sound typed and paired with its move, spectrogram and timeline |
@@ -124,7 +128,7 @@ For new generative motion scenes and stills from your design skills (algorithmic
 
 ## Rules Recut follows
 
-Copy the craft, never the content. Stills before renders. No paid AI generation without a go-ahead. Nothing that looks AI-made. Real, licensed assets only.
+Copy the craft, never the content. Stills before renders. No paid AI generation without a go-ahead. Nothing that looks AI-made. Real, licensed assets only. All finished videos are MP4.
 
 ## Licence
 
