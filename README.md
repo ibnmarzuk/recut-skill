@@ -18,6 +18,8 @@ Recut is a skill that turns an agent into a video editor. Drop in a video you lo
 
 The scripts in `scripts/` are ordinary Python and shell tools. Any agent that can run code, read files, and follow instructions can use them. You do not need Claude.
 
+For a ready-to-paste prompt you can drop into a Claude project folder (or any agent’s instructions), see [`CLAUDE.md`](CLAUDE.md). It includes the repo link and the exact workflow.
+
 ### Quick start for any agent
 
 1. Clone the repo and install requirements:
