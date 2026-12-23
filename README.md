@@ -4,6 +4,14 @@
 
 Recut is a skill for Claude that turns it into a video editor. Drop in a video you love, Recut measures how it's edited (cuts, captions, colour, motion, sound) and saves it as a style card. Then Claude edits your own clips in that style, with a storyboard first and a 1080p render at the end.
 
+## How it works
+
+![Workflow](visuals/01-workflow.svg)
+
+![Motion pipeline](visuals/02-motion-pipeline.svg)
+
+![Sound integration](visuals/03-sound-kit.svg)
+
 ## What it does
 
 - **Learns any style** from reference videos: cut rhythm, shot lengths, palette, motion, loudness and sound hits, measured, not guessed
