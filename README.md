@@ -72,6 +72,8 @@ Requirements: `ffmpeg` and Python 3 with `numpy`, `pillow`, `opencv-python`, `fa
 
 Also inside: four ready-made looks in `styles/`, four motion scenes in `assets/motion/`, and a full example plan in `examples/`.
 
+For new generative motion scenes and stills from your design skills (algorithmic-art, canvas-design, etc.), see `references/10-generative-assets.md`.
+
 ## Rules Recut follows
 
 Copy the craft, never the content. Stills before renders. No paid AI generation without a go-ahead. Nothing that looks AI-made. Real, licensed assets only.
