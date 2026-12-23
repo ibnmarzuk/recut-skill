@@ -2,7 +2,7 @@
 
 **Learn any creator's edit. Recut your clips in it.**
 
-Recut is a skill for Claude that turns it into a video editor. Drop in a video you love, Recut measures how it's edited (cuts, captions, colour, motion, sound) and saves it as a style card. Then Claude edits your own clips in that style, with a storyboard first and a 1080p render at the end.
+Recut is a skill that turns an agent into a video editor. Drop in a video you love, Recut measures how it's edited (cuts, captions, colour, motion, sound) and saves it as a style card. Then the agent edits your own clips in that style, with a storyboard first and a 1080p render at the end.
 
 ## How it works
 
@@ -11,6 +11,53 @@ Recut is a skill for Claude that turns it into a video editor. Drop in a video y
 ![Motion pipeline](visuals/02-motion-pipeline.svg)
 
 ![Sound integration](visuals/03-sound-kit.svg)
+
+## Using Recut with any agent
+
+The scripts in `scripts/` are ordinary Python and shell tools. Any agent that can run code, read files, and follow instructions can use them. You do not need Claude.
+
+### Quick start for any agent
+
+1. Clone the repo and install requirements:
+   ```bash
+   git clone https://github.com/ibnmarzuk/recut-skill.git
+   cd recut-skill
+   # install ffmpeg + Python packages listed below
+   ```
+
+2. Give the agent the relevant reference files and the scripts folder.
+
+3. Typical flow an agent can follow:
+   - Measure a reference: `python3 scripts/analyze.py ref.mp4 --out work/ref` and `python3 scripts/breakdown.py ref.mp4 --out work/ref --fps 10`
+   - Read the style card draft and the frames.
+   - Write or refine a style card.
+   - Prepare the user's clips (transcribe, cut silence, reframe).
+   - Write an `edit.json` that describes the whole edit.
+   - Build stills first: `python3 scripts/build.py edit.json --stills 6`
+   - After approval, full render: `python3 scripts/build.py edit.json`
+   - Quality check: `python3 scripts/qa.py final.mp4`
+
+4. For motion design, film any HTML scene:
+   ```bash
+   python3 scripts/render_motion.py scene.html out.mp4
+   ```
+
+5. For sound, pack a kit from your library and place cues:
+   ```bash
+   python3 scripts/library.py pack /path/to/sounds --licence own
+   python3 scripts/sfx.py video.mp4 cues.csv out.mp4
+   ```
+
+The agent should always show stills before a full render, keep the style card as the source of truth, and only use licensed or owned assets.
+
+### Claude-specific install
+
+**Claude apps:** zip the folder and upload it under Customize > Skills (code execution must be on).
+
+**Claude Code:**
+```bash
+git clone https://github.com/ibnmarzuk/recut-skill.git ~/.claude/skills/recut
+```
 
 ## What it does
 
@@ -31,18 +78,11 @@ Recut is a skill for Claude that turns it into a video editor. Drop in a video y
 - **Quality gate:** checks loudness, peaks, dead air, black and frozen frames before anything ships
 - **Delivery:** covers and thumbnails from the strongest frame, posting copy
 
-## Install
-
-**Claude apps:** zip the `recut` folder and upload it under Customize > Skills (code execution must be on).
-
-**Claude Code:**
-```bash
-git clone https://github.com/ibnmarzuk/recut-skill.git ~/.claude/skills/recut
-```
-
-The library lives in `./recut-library` (or `$RECUT_LIBRARY`, or `~/.recut/library`). Keep it in your project so Recut remembers your references and sounds next time.
+## Install & Requirements
 
 Requirements: `ffmpeg` and Python 3 with `numpy`, `pillow`, `opencv-python`, `faster-whisper` (transcripts) and `playwright` (motion).
+
+The library lives in `./recut-library` (or `$RECUT_LIBRARY`, or `~/.recut/library`). Keep it in your project so Recut remembers your references and sounds next time.
 
 ## Try it
 
