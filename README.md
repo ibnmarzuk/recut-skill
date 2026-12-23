@@ -128,6 +128,8 @@ Also inside: four ready-made looks in `styles/`, four motion scenes in `assets/m
 
 For new generative motion scenes and stills from your design skills (algorithmic-art, canvas-design, etc.), see `references/10-generative-assets.md`.
 
+For ready-made animation styles (PS2, Kurzgesagt, stick-figure, Minecraft, graph, and more) that output MP4s you can drop straight into Recut, see `references/11-animation-skills.md` (source: https://github.com/artemnovitckii/claude-animation-skills).
+
 ## Rules Recut follows
 
 Copy the craft, never the content. Stills before renders. No paid AI generation without a go-ahead. Nothing that looks AI-made. Real, licensed assets only. All finished videos are MP4.
